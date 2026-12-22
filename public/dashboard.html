@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل الوافد</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-title="dashTitle">
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" data-page="index.html" data-i18n="brand"></a>
+    <nav>
+      <a href="index.html" data-page="index.html" data-i18n="navHome"></a>
+      <a href="directory.html" data-page="directory.html" data-i18n="navUnis"></a>
+      <a href="university.html" data-page="university.html" data-i18n="navUni"></a>
+      <a href="apply.html" data-page="apply.html" data-i18n="navApply"></a>
+      <a href="dashboard.html" data-page="dashboard.html" data-i18n="navAccount"></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language / اللغة / Sprache">
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+      <button type="button" data-lang="de" lang="de" aria-pressed="false">Deutsch</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap narrow">
+  <div id="content" class="block" hidden>
+    <h1 class="page-title" data-i18n="dashTitle"></h1>
+    <div class="bar"><span id="who"></span><button id="logout" type="button" class="chip" data-i18n="logout"></button></div>
+    <section class="block card">
+  <h2>عايز تعمل إيه؟</h2>
+  <p class="muted">تقدر تقدّم طلبك من هنا، بو ترتّب رغباتك وتشوف بدائلك.</p>
+  <a class="button" href="/rank.html">رتّب رغباتك</a>
+</section>
+    <section class="block steps">
+      <div><span data-i18n="status"></span>: <strong id="status"></strong></div>
+      <div id="noteBox"><span data-i18n="noteFrom"></span>: <span id="note"></span></div>
+      <p class="muted" data-i18n="notOfficial"></p>
+    </section>
+    <section class="block card">
+      <h2 data-i18n="dataH"></h2>
+      <form id="form" method="post">
+        <fieldset id="fields">
+          <div class="field"><label for="f_level" data-i18n="level"></label><select id="f_level" required><option value=""></option><option value="bachelor"></option><option value="master"></option><option value="phd"></option></select></div>
+          <div class="field"><label for="f_university_id" data-i18n="university"></label><select id="f_university_id" required></select></div>
+          <div class="field"><label for="f_faculty" data-i18n="faculty"></label><input id="f_faculty" name="faculty" maxlength="120" required></div>
+          <div class="field"><label for="f_certificate" data-i18n="certificate"></label><input id="f_certificate" name="certificate" maxlength="120" required></div>
+          <div class="field"><label for="f_grade" data-i18n="grade"></label><input id="f_grade" name="grade" type="number" min="0" max="100" step="0.01" required></div>
+          <div class="field"><label for="f_passport_number" data-i18n="passport_number"></label><input id="f_passport_number" name="passport_number" maxlength="30" dir="ltr" required></div>
+          <button class="button" type="submit" data-i18n="save"></button>
+        </fieldset>
+      </form>
+    </section>
+    <section class="block card">
+      <h2 data-i18n="docsH"></h2>
+      <p class="muted" data-i18n="docsHint"></p>
+      <div id="docs"></div>
+    </section>
+    <button id="submit" type="button" class="button" data-i18n="send"></button>
+  </div>
+  <p id="message" class="message" role="status" hidden></p>
+</main>
+
+<footer data-i18n="footer"></footer>
+<script src="js/text-dashboard.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

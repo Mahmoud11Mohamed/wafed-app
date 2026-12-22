@@ -1,0 +1,18 @@
+[
+  { "university_ar": "جامعة القاهرة", "name": "طب بشري", "min_grade": 80, "fee": 14000 },
+  { "university_ar": "جامعة القاهرة", "name": "هندسة", "min_grade": 70, "fee": 10000 },
+  { "university_ar": "جامعة القاهرة", "name": "حاسبات ومعلومات", "min_grade": 72, "fee": 9000 },
+  { "university_ar": "جامعة القاهرة", "name": "صيدلة", "min_grade": 75, "fee": 12000 },
+  { "university_ar": "جامعة عين شمس", "name": "طب بشري", "min_grade": 80, "fee": 15000 },
+  { "university_ar": "جامعة عين شمس", "name": "هندسة", "min_grade": 70, "fee": 11000 },
+  { "university_ar": "جامعة عين شمس", "name": "حاسبات ومعلومات", "min_grade": 72, "fee": 9500 },
+  { "university_ar": "جامعة عين شمس", "name": "صيدلة", "min_grade": 75, "fee": 12500 },
+  { "university_ar": "جامعة الإسكندرية", "name": "طب بشري", "min_grade": 80, "fee": 14500 },
+  { "university_ar": "جامعة الإسكندرية", "name": "هندسة", "min_grade": 70, "fee": 10500 },
+  { "university_ar": "جامعة الإسكندرية", "name": "حاسبات ومعلومات", "min_grade": 72, "fee": 9200 },
+  { "university_ar": "جامعة الإسكندرية", "name": "صيدلة", "min_grade": 75, "fee": 12200 },
+  { "university_ar": "جامعة المنصورة", "name": "طب بشري", "min_grade": 78, "fee": 13500 },
+  { "university_ar": "جامعة المنصورة", "name": "هندسة", "min_grade": 68, "fee": 9800 },
+  { "university_ar": "جامعة المنصورة", "name": "حاسبات ومعلومات", "min_grade": 70, "fee": 8800 },
+  { "university_ar": "جامعة المنصورة", "name": "صيدلة", "min_grade": 73, "fee": 11500 }
+]

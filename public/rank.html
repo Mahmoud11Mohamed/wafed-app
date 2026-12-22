@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رتّب رغباتك</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-title="brand">
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" data-page="index.html" data-i18n="brand"></a>
+    <nav>
+      <a href="index.html" data-page="index.html" data-i18n="navHome"></a>
+      <a href="directory.html" data-page="directory.html" data-i18n="navDirectory"></a>
+      <a href="university.html" data-page="university.html" data-i18n="navUniversity"></a>
+      <a href="apply.html" data-page="apply.html" data-i18n="navApply"></a>
+      <a href="dashboard.html" data-page="dashboard.html" data-i18n="navDashboard"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / اللغة / Sprache">
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+      <button type="button" data-lang="de" lang="de" aria-pressed="false">Deutsch</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block" id="rank">
+    <h2>رتّب رغباتك</h2>
+    <p class="muted">قولنا تخصصك ومجموعك وميزانيتك، ونطلعلك ٣ ترشيحات ولكل واحدة بديلين.</p>
+    <form id="f">
+      <input name="major" placeholder="التخصص" required>
+      <input name="grade" type="number" placeholder="المجموع %" required>
+      <input name="budget" type="number" placeholder="الميزانية">
+      <button class="btn primary" type="submit">اعرض الترشيحات</button>
+    </form>
+    <div id="out"></div>
+  </section>
+</main>
+
+<footer data-i18n="footer"></footer>
+
+<script src="/js/i18n.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/rank.js"></script>
+</body>
+</html>

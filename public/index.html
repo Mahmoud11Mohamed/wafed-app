@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل الوافد</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-title="brand">
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" data-page="index.html" data-i18n="brand"></a>
+    <nav>
+      <a aria-current="page" href="index.html" data-page="index.html" data-i18n="navHome"></a>
+      <a href="directory.html" data-page="directory.html" data-i18n="navUnis"></a>
+      <a href="university.html" data-page="university.html" data-i18n="navUni"></a>
+      <a href="apply.html" data-page="apply.html" data-i18n="navApply"></a>
+      <a href="dashboard.html" data-page="dashboard.html" data-i18n="navAccount"></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language / اللغة / Sprache">
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+      <button type="button" data-lang="de" lang="de" aria-pressed="false">Deutsch</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <h1 data-i18n="heroTitle">كل الجامعات المصرية للطلاب الوافدين في مكان واحد</h1>
+    <p data-i18n="heroText">قارن المصروفات، واعرف شروط القبول والأوراق المطلوبة ومحتوى الدراسة قبل أن تقدّم.</p>
+    <div class="actions">
+      <a class="btn primary" href="directory.html" data-page="directory.html" data-i18n="ctaFind">ابحث عن جامعتك</a>
+      <a class="btn" href="apply.html" data-page="apply.html" data-i18n="ctaApply">كيف أقدّم؟</a>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="block" id="types">
+    <h2 data-i18n="typesTitle">اختر نوع الجامعة</h2>
+    <div class="cards">
+      <a class="card" href="directory.html?type=gov" data-page="directory.html"><div class="num">28</div><strong data-i18n="t1">جامعة حكومية</strong><span class="muted" data-i18n="t1d">رسوم الوافدين بالدولار حسب الكلية</span></a>
+      <a class="card" href="directory.html?type=private" data-page="directory.html"><div class="num">38</div><strong data-i18n="t2">جامعة خاصة</strong><span class="muted" data-i18n="t2d">لكل جامعة لائحة مصروفاتها</span></a>
+      <a class="card" href="directory.html?type=national" data-page="directory.html"><div class="num">32</div><strong data-i18n="t3">جامعة أهلية</strong><span class="muted" data-i18n="t3d">برامج حديثة في المحافظات</span></a>
+      <a class="card" href="directory.html?type=tech" data-page="directory.html"><div class="num">14</div><strong data-i18n="t4">جامعة تكنولوجية</strong><span class="muted" data-i18n="t4d">تعليم تطبيقي، حكومية وخاصة</span></a>
+    </div>
+    <p class="muted" data-i18n="typesNote">إضافة إلى جامعات الاتفاقيات الدولية وأفرع الجامعات الأجنبية. المصدر: قائمة المؤسسات المعتمدة، يوليو 2026.</p>
+  </section>
+
+  <section class="block" id="fees">
+    <h2 data-i18n="feesTitle">مثال لمصروفات جامعة حكومية: أسيوط</h2>
+    <div class="table-box">
+      <table>
+        <thead><tr><th data-i18n="thFaculty">الكلية</th><th data-i18n="thFee">المصروفات السنوية (دولار)</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="f1">الطب وطب الأسنان</td><td class="price" data-amount="7000">7,000</td></tr>
+          <tr><td data-i18n="f2">الهندسة، الحاسبات، الصيدلة، العلاج الطبيعي</td><td class="price" data-amount="6000">6,000</td></tr>
+          <tr><td data-i18n="f3">البيطري، الزراعة، العلوم، التمريض</td><td class="price" data-amount="5000">5,000</td></tr>
+          <tr><td data-i18n="f4">باقي الكليات والمعاهد</td><td class="price" data-amount="3500">3,500</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" data-i18n="feesNote">يضاف رسم قيد 1,500 دولار لأول مرة. صفحة الجامعة الرسمية لا تحدد العام الدراسي، وتختلف الأسعار من جامعة لأخرى.</p>
+  </section>
+
+  <section class="block steps" id="steps">
+    <h2 data-i18n="stepsTitle">رحلتك في أربع خطوات</h2>
+    <ol>
+      <li><div class="num">1</div><strong data-i18n="s1">اختر</strong><div data-i18n="s1d">الجامعة والكلية المناسبة لمعدلك وميزانيتك.</div></li>
+      <li><div class="num">2</div><strong data-i18n="s2">جهّز</strong><div data-i18n="s2d">الشهادة وجواز السفر وباقي الأوراق.</div></li>
+      <li><div class="num">3</div><strong data-i18n="s3">قدّم</strong><div data-i18n="s3d">عبر منصة «ادرس في مصر» الرسمية.</div></li>
+      <li><div class="num">4</div><strong data-i18n="s4">أكمل</strong><div data-i18n="s4d">الأوراق الموثقة وإجراءات القيد والإقامة.</div></li>
+    </ol>
+    <div><a href="https://admission.study-in-egypt.gov.eg/" target="_blank" rel="noopener" data-i18n="platform">افتح المنصة الرسمية للتقديم</a></div>
+  </section>
+</main>
+
+<footer data-i18n="footer"></footer>
+
+<script src="js/text-index.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/page-index.js"></script>
+</body>
+</html>

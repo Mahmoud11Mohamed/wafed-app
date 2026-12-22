@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل الوافد</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-title="navUni">
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" data-page="index.html" data-i18n="brand"></a>
+    <nav>
+      <a href="index.html" data-page="index.html" data-i18n="navHome"></a>
+      <a href="directory.html" data-page="directory.html" data-i18n="navUnis"></a>
+      <a aria-current="page" href="university.html" data-page="university.html" data-i18n="navUni"></a>
+      <a href="apply.html" data-page="apply.html" data-i18n="navApply"></a>
+      <a href="dashboard.html" data-page="dashboard.html" data-i18n="navAccount"></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language / اللغة / Sprache">
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+      <button type="button" data-lang="de" lang="de" aria-pressed="false">Deutsch</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block">
+    <div class="tag" data-i18n="kind"></div>
+    <h1 class="page-title" data-i18n="navUni"></h1>
+  </section>
+  <div class="chips">
+    <button type="button" class="chip" data-tab="fees" aria-pressed="true" data-i18n="tabFees"></button>
+    <button type="button" class="chip" data-tab="req" aria-pressed="false" data-i18n="tabReq"></button>
+    <button type="button" class="chip" data-tab="docs" aria-pressed="false" data-i18n="tabDocs"></button>
+    <button type="button" class="chip" data-tab="study" aria-pressed="false" data-i18n="tabStudy"></button>
+  </div>
+
+  <section class="block" data-panel="fees">
+    <h2 data-i18n="feesH"></h2>
+    <div class="table-box">
+      <table>
+        <thead><tr><th data-i18n="thFaculty"></th><th data-i18n="thFirst"></th><th data-i18n="thYear"></th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="f1"></td><td data-amount="1500"></td><td class="price" data-amount="7000"></td></tr>
+          <tr><td data-i18n="f2"></td><td data-amount="1500"></td><td class="price" data-amount="6000"></td></tr>
+          <tr><td data-i18n="f3"></td><td data-amount="1500"></td><td class="price" data-amount="5000"></td></tr>
+          <tr><td data-i18n="f4"></td><td data-amount="1500"></td><td class="price" data-amount="3500"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2 data-i18n="servH"></h2>
+    <ul class="list"><li data-i18n="sv1"></li><li data-i18n="sv2"></li><li data-i18n="sv3"></li></ul>
+    <p class="muted" data-i18n="feeSrc"></p>
+  </section>
+
+  <section class="block" data-panel="req" hidden>
+    <h2 data-i18n="tabReq"></h2>
+    <p data-i18n="reqText"></p>
+    <div class="cards">
+      <div class="card"><div class="num" dir="ltr">70–75%</div><span data-i18n="r1"></span></div>
+      <div class="card"><div class="num" dir="ltr">65–70%</div><span data-i18n="r2"></span></div>
+      <div class="card"><div class="num" dir="ltr">60–65%</div><span data-i18n="r3"></span></div>
+      <div class="card"><div class="num" dir="ltr">50%</div><span data-i18n="r4"></span></div>
+    </div>
+    <p class="muted" data-i18n="reqSrc"></p>
+  </section>
+
+  <section class="block" data-panel="docs" hidden>
+    <h2 data-i18n="tabDocs"></h2>
+    <ul class="list">
+      <li data-i18n="d1"></li>
+      <li data-i18n="d2"></li>
+      <li data-i18n="d3"></li>
+      <li data-i18n="d4"></li>
+      <li data-i18n="d5"></li>
+      <li data-i18n="d6"></li>
+    </ul>
+    <div><a href="apply.html" data-page="apply.html" data-i18n="toApply"></a></div>
+  </section>
+
+  <section class="block" data-panel="study" hidden>
+    <h2 data-i18n="studyH"></h2>
+    <p data-i18n="studyText"></p>
+    <div class="cards">
+      <div class="card"><strong data-i18n="y1"></strong><ul class="list" lang="en" dir="ltr"><li>Principles of Studying Medicine</li><li>Microscopic and Macroscopic Structures</li><li>Cell Biology and Function</li><li>Patient, Physician and Society</li><li>Infection and Immunity</li><li>Mechanisms of Disease and Therapy</li><li>Introduction to Patient Care 1</li></ul></div>
+      <div class="card"><strong data-i18n="y2"></strong><ul class="list" lang="en" dir="ltr"><li>Skin and Musculoskeletal System</li><li>Cardiovascular System</li><li>Gastrointestinal System</li><li>Respiratory and Renal Systems</li><li>Blood and Lymph System</li><li>Health and Illness in the Community</li><li>Introduction to Patient Care 2 and 3</li><li>Electives</li></ul></div>
+      <div class="card"><strong data-i18n="y3"></strong><ul class="list" lang="en" dir="ltr"><li>Neurosciences</li><li>Endocrinology, Reproduction and Developmental Biology</li><li>Evidence-Based Medicine</li><li>Scholarly Project</li><li>Medicine 1</li><li>Surgery 1</li><li>Forensic Medicine and Toxicology</li><li>Electives</li></ul></div>
+      <div class="card"><strong data-i18n="y4"></strong><ul class="list" lang="en" dir="ltr"><li>Medicine 2</li><li>Gynecology and Obstetrics</li><li>Pediatrics</li><li>Psychiatry</li><li>Surgery 2</li><li>Family Medicine</li><li>Elective</li></ul></div>
+      <div class="card"><strong data-i18n="y5"></strong><ul class="list" lang="en" dir="ltr"><li>Ophthalmology</li><li>Ear, Nose and Throat</li><li>Medicine 3 and 4</li><li>Surgery 3 and 4</li><li>Orthopedics and Trauma</li><li>Urology</li><li>Family Medicine</li><li>Elective</li></ul></div>
+    </div>
+    <p class="muted" data-i18n="studySrc"></p>
+  </section>
+</main>
+
+<footer data-i18n="footer"></footer>
+
+<script src="js/text-university.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/page-university.js"></script>
+</body>
+</html>

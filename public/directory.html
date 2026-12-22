@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل الوافد</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-title="navUnis">
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" data-page="index.html" data-i18n="brand"></a>
+    <nav>
+      <a href="index.html" data-page="index.html" data-i18n="navHome"></a>
+      <a aria-current="page" href="directory.html" data-page="directory.html" data-i18n="navUnis"></a>
+      <a href="university.html" data-page="university.html" data-i18n="navUni"></a>
+      <a href="apply.html" data-page="apply.html" data-i18n="navApply"></a>
+      <a href="dashboard.html" data-page="dashboard.html" data-i18n="navAccount"></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language / اللغة / Sprache">
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+      <button type="button" data-lang="de" lang="de" aria-pressed="false">Deutsch</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block">
+    <h1 class="page-title" data-i18n="navUnis"></h1>
+    <label for="q" data-i18n="search"></label>
+    <input id="q" type="search">
+    <div class="chips" id="filters"></div>
+    <p class="muted"><span data-i18n="count"></span> <strong id="count"></strong></p>
+    <div class="cards" id="list"></div>
+    <p id="empty" data-i18n="empty" hidden></p>
+    <p class="muted" data-i18n="source"></p>
+  </section>
+</main>
+
+<footer data-i18n="footer"></footer>
+
+<script src="js/text-directory.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/page-directory.js"></script>
+</body>
+</html>
