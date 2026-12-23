@@ -4,6 +4,7 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { db, UPLOAD_DIR, hashPassword, verifyPassword } = require("./db");
+const { rankPrograms } = require("./rank-programs");
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || "127.0.0.1";
@@ -188,16 +189,7 @@ route("POST", /^\/api\/rank$/, async (req, res) => {
     "SELECT p.*, u.ar AS university FROM programs p JOIN universities u ON u.id = p.university_id WHERE (? = '' OR p.name LIKE '%' || ? || '%')"
   ).all(major, major);
 
-  const fits = rows.filter(p => grade >= (p.min_grade ?? 0));
-  const near = rows.filter(p => grade < (p.min_grade ?? 0));
-  const ok = p => !budget || !p.fee || p.fee <= budget;
-
-  const picks = fits.filter(ok).slice(0, 3).map(p => ({
-    ...p,
-    alternatives: near.filter(n => n.name === p.name).slice(0, 2)
-  }));
-
-  json(res, 200, { picks, fallback: near.slice(0, 3) });
+  json(res, 200, rankPrograms(rows, grade, budget));
 });
 route("GET", /^\/api\/application$/, (req, res) => {
   const app = ownApplication(requireRole(req, "student").id);

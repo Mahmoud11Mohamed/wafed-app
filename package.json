@@ -6,7 +6,7 @@
     "start": "node server.js",
     "admin": "node create-admin.js" ,
     
-    "test": "node --test --experimental-test-coverage test/rankPrograms.test.js"
+    "test": "node --check server.js && node --test test/rankPrograms.test.js"
   },
   "engines": {
     "node": ">=22.13"
