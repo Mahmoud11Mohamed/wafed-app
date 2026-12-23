@@ -47,6 +47,9 @@ window.PAGE = {
   "err_loginRequired": "سجّل الدخول أولًا.",
   "adminTitle": "لوحة الإدارة",
   "total": "الطلبات",
+  "overview": "نظرة عامة",
+  "students": "الطلاب",
+  "country": "الدولة",
   "noApps": "لا توجد طلبات مرسلة بعد.",
   "noteLabel": "ملاحظة للطالب"
  },
@@ -98,6 +101,9 @@ window.PAGE = {
   "err_loginRequired": "Please log in first.",
   "adminTitle": "Admin panel",
   "total": "Applications",
+  "overview": "Overview",
+  "students": "Students",
+  "country": "Country",
   "noApps": "No submitted applications yet.",
   "noteLabel": "Note to the student"
  },
@@ -149,6 +155,9 @@ window.PAGE = {
   "err_loginRequired": "Bitte melden Sie sich zuerst an.",
   "adminTitle": "Verwaltung",
   "total": "Anträge",
+  "overview": "Übersicht",
+  "students": "Studierende",
+  "country": "Land",
   "noApps": "Noch keine eingereichten Anträge.",
   "noteLabel": "Hinweis an den Studierenden"
  }

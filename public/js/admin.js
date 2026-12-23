@@ -2,7 +2,40 @@
 const STATUSES = ["under_review", "needs_docs", "accepted", "rejected"];
 let applications = null;
 
+let stats = null;
+
+function statCard(title, rows, total) {
+  const card = el("article", undefined, "card uni");
+  card.append(el("h2", t(title)));
+  for (const [label, n] of rows) {
+    const bar = el("progress");
+    bar.max = total || 1;
+    bar.value = n;
+    card.append(el("div", `${label}: ${n}`), bar);
+  }
+  return card;
+}
+
+function renderStats() {
+  if (!stats) return;
+  const sum = rows => rows.reduce((s, r) => s + r.n, 0);
+  const sent = sum(stats.status);
+  $("stats").replaceChildren(
+    statCard("overview", [[t("students"), stats.students], [t("total"), sent], [t("st_draft"), stats.drafts]],
+      Math.max(stats.students, sent + stats.drafts)),
+    statCard("status", stats.status.map(r => [t("st_" + r.k), r.n]), sent),
+    statCard("level", stats.level.map(r => [t(r.k), r.n]), sent),
+    statCard("university", stats.university.map(r => [r[currentLang], r.n]), sent),
+    statCard("country", stats.country.map(r => [r.k || "-", r.n]), stats.students));
+}
+
+async function loadStats() {
+  stats = await api("GET", "/api/admin/stats");
+  renderStats();
+}
+
 function render() {
+  renderStats();
   if (!applications) return;
   $("total").textContent = applications.length;
   $("empty").hidden = applications.length > 0;
@@ -39,7 +72,8 @@ function render() {
         a.status = select.value;     // تحديث الحالة في الواجهة بعد الحفظ
         a.admin_note = note.value;   // تحديث الملاحظة في الواجهة بعد الحفظ
         render();   // إعادة رسم البطاقة بعد التحديث
-        say("saved");   // عرض رسالة نجاح
+        say("saved");
+        loadStats().catch(sayError);   // عرض رسالة نجاح
       } catch (e) { sayError(e); } // عرض رسالة خطأ في حال فشل الحفظ
     });
     card.append(info, select, note, button);
@@ -55,6 +89,7 @@ startLanguage();
     applications = await api("GET", "/api/admin/applications");
     $("content").hidden = false; // إظهار المحتوى بعد تحميل البيانات
     render(); // رسم الطلبات بعد تحميلها
+    await loadStats();
   } catch (e) { // التعامل مع الأخطاء عند تحميل الطلبات
     if (e.status === 401 || e.status === 403) return goTo("login.html");
     sayError(e);

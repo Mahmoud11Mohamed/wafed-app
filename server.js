@@ -287,6 +287,22 @@ route("GET", /^\/api\/admin\/applications$/, (req, res) => {
   json(res, 200, rows.map(r => ({ ...r, documents: documentsOf(r.id) })));
 });
 
+route("GET", /^\/api\/admin\/stats$/, (req, res) => {
+  requireRole(req, "admin");
+  const all = sql => db.prepare(sql).all();
+  const count = sql => db.prepare(sql).get().n;
+  json(res, 200, {
+    students: count("SELECT COUNT(*) AS n FROM users WHERE role = 'student'"),
+    drafts: count("SELECT COUNT(*) AS n FROM applications WHERE status = 'draft'"),
+    status: all("SELECT status AS k, COUNT(*) AS n FROM applications WHERE status != 'draft' GROUP BY status ORDER BY n DESC"),
+    level: all("SELECT level AS k, COUNT(*) AS n FROM applications WHERE status != 'draft' GROUP BY level ORDER BY n DESC"),
+    university: all(`SELECT u.ar, u.en, u.de, COUNT(*) AS n FROM applications a JOIN universities u ON u.id = a.university_id
+      WHERE a.status != 'draft' GROUP BY u.id ORDER BY n DESC LIMIT 10`),
+    country: all(`SELECT country AS k, COUNT(*) AS n FROM users WHERE role = 'student'
+      GROUP BY country ORDER BY n DESC LIMIT 10`),
+  });
+});
+
 route("POST", /^\/api\/admin\/applications\/(\d+)$/, async (req, res, m) => {
   requireRole(req, "admin");
   const b = await readJson(req);
