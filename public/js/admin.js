@@ -36,11 +36,11 @@ function render() {
     button.addEventListener("click", async () => {
       try {
         await api("POST", "/api/admin/applications/" + a.id, { status: select.value, note: note.value });
-        a.status = select.value;
-        a.admin_note = note.value;
-        render();
-        say("saved");
-      } catch (e) { sayError(e); }
+        a.status = select.value;     // تحديث الحالة في الواجهة بعد الحفظ
+        a.admin_note = note.value;   // تحديث الملاحظة في الواجهة بعد الحفظ
+        render();   // إعادة رسم البطاقة بعد التحديث
+        say("saved");   // عرض رسالة نجاح
+      } catch (e) { sayError(e); } // عرض رسالة خطأ في حال فشل الحفظ
     });
     card.append(info, select, note, button);
     return card;
@@ -48,14 +48,14 @@ function render() {
 }
 
 $("logout").addEventListener("click", logout);
-document.addEventListener("languagechange-site", render);
-startLanguage();
-(async () => {
+document.addEventListener("languagechange-site", render); // إعادة رسم الواجهة عند تغيير اللغة
+startLanguage(); 
+(async () => { // تحميل الطلبات من الخادم عند فتح الصفحة
   try {
     applications = await api("GET", "/api/admin/applications");
-    $("content").hidden = false;
-    render();
-  } catch (e) {
+    $("content").hidden = false; // إظهار المحتوى بعد تحميل البيانات
+    render(); // رسم الطلبات بعد تحميلها
+  } catch (e) { // التعامل مع الأخطاء عند تحميل الطلبات
     if (e.status === 401 || e.status === 403) return goTo("login.html");
     sayError(e);
   }

@@ -38,4 +38,7 @@ document.getElementById("f").onsubmit = async e => {
   } catch (err) {
     out.textContent = "خطأ: " + err.message;
   }
+  if (!Number.isFinite(grade) || grade < 0 || grade > 100) {
+  throw new Error("Invalid grade");
+}
 };
